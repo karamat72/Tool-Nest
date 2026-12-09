@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --tn-bg: #F8F8FC;
+    --tn-surface: #FFFFFF;
+    --tn-surface-alt: #F3F4FA;
+    --tn-lavender: #EEF2FF;
+    --tn-border: #E5E7EB;
+    --tn-border-soft: #ECEEF5;
+    --tn-primary: #4F46E5;
+    --tn-primary-hover: #4338CA;
+    --tn-emerald: #10B981;
+    --tn-text: #111827;
+    --tn-text-muted: #4B5563;
+    --tn-text-subtle: #6B7280;
+  }
+
+  .dark {
+    --tn-bg: #0B0D14;
+    --tn-surface: #131624;
+    --tn-surface-alt: #1A1E30;
+    --tn-lavender: #1E2238;
+    --tn-border: #262B40;
+    --tn-border-soft: #1F2437;
+    --tn-primary: #6366F1;
+    --tn-primary-hover: #4F46E5;
+    --tn-emerald: #10B981;
+    --tn-text: #F9FAFB;
+    --tn-text-muted: #D1D5DB;
+    --tn-text-subtle: #9CA3AF;
+  }
+
+  html {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle 3D perspective & depth helpers */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.tn-card {
+  background-color: var(--tn-surface);
+  border: 1px solid var(--tn-border);
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.22s ease;
+}
+
+.tn-card:hover {
+  box-shadow: 0 14px 32px -12px rgba(79, 70, 229, 0.14), 0 4px 10px -4px rgba(17, 24, 39, 0.05);
+  border-color: rgba(79, 70, 229, 0.35);
+}
+
+.dark .tn-card:hover {
+  box-shadow: 0 16px 36px -12px rgba(99, 102, 241, 0.22), 0 4px 12px -4px rgba(0, 0, 0, 0.45);
+  border-color: rgba(99, 102, 241, 0.45);
+}
+
+.tn-btn-primary {
+  background-color: #4F46E5;
+  color: #FFFFFF;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: 0 4px 14px -4px rgba(79, 70, 229, 0.45);
+}
+
+.tn-btn-primary:hover {
+  background-color: #4338CA;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.55);
+}
+
+.tn-btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Checkerboard transparency backdrop for image removal tools */
+.checkerboard-bg {
+  background-image:
+    linear-gradient(45deg, #e5e7eb 25%, transparent 25%),
+    linear-gradient(-45deg, #e5e7eb 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e5e7eb 75%),
+    linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.dark .checkerboard-bg {
+  background-image:
+    linear-gradient(45deg, #1f2937 25%, transparent 25%),
+    linear-gradient(-45deg, #1f2937 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1f2937 75%),
+    linear-gradient(-45deg, transparent 75%, #1f2937 75%);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom scrollbar for dense panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 114, 128, 0.6);
+}
