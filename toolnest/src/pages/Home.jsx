@@ -18,7 +18,7 @@ import {
 import { CATEGORIES } from '../data/categories';
 import { TOOLS, POPULAR_TOOL_SLUGS, NEW_TOOL_SLUGS, searchTools } from '../data/tools';
 import { useApp } from '../context/AppContext';
-import ThreeHeroCanvas from '../components/ThreeHeroCanvas';
+// import ThreeHeroCanvas from '../components/ThreeHeroCanvas';
 import ToolCard from '../components/ToolCard';
 import ToolIcon from '../components/ToolIcon';
 import TiltCard from '../components/TiltCard';
@@ -90,7 +90,7 @@ export default function Home() {
     <div>
       {/* Hero Section with Interactive 3D Geometric Backdrop */}
       <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#F8F8FC] to-[#F3F4FA] dark:from-[#131624] dark:via-[#0F121D] dark:to-[#0B0D14] border-b border-gray-200/70 dark:border-[#262B40]">
-        <ThreeHeroCanvas className="absolute inset-0 w-full h-full opacity-75 dark:opacity-65" />
+  //      <ThreeHeroCanvas className="absolute inset-0 w-full h-full opacity-75 dark:opacity-65" />
 
         <div className="relative z-10 max-w-[1040px] mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-20 text-center">
           <motion.div
